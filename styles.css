@@ -28,18 +28,48 @@ body {
 
 /* Sidebar */
 .sidebar {
-  width: 218px;
+  width: 240px;
   flex-shrink: 0;
   background: var(--sidebar);
   border-right: 1px solid var(--rule);
-  padding: 34px 22px;
+  padding: 24px 20px;
 }
+
 .brand {
-  font: italic 19px var(--serif);
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
 }
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background-color: #ffcc00;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.logo-container img {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+.workspace-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 .nav-label {
   margin: 22px 0 8px;
   font-size: 10px;
