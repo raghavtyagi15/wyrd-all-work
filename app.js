@@ -37,16 +37,67 @@ function renderRow(item, today) {
     </tr>`;
 }
 
+function renderTable(items, today) {
+  const rows = document.getElementById("rows");
+  const subtitle = document.getElementById("subtitle");
+
+  const clients = new Set(items.map(item => item.client));
+
+  subtitle.textContent =
+    `${items.length} ${items.length === 1 ? "item" : "items"} across ` +
+    `${clients.size} ${clients.size === 1 ? "client" : "clients"}`;
+
+  if (items.length === 0) {
+    rows.innerHTML = `
+      <tr>
+        <td colspan="9" class="empty-message">
+          No matching assignments found.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  rows.innerHTML = items
+    .map(item => renderRow(item, today))
+    .join("");
+}
+
+
+function searchWork(items, query) {
+  const searchTerm = query.trim().toLowerCase();
+
+  return items.filter(item =>
+    item.id.toLowerCase().includes(searchTerm) ||
+    item.title.toLowerCase().includes(searchTerm) ||
+    item.client.toLowerCase().includes(searchTerm) ||
+    item.brand.toLowerCase().includes(searchTerm)
+  );
+}
+
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
 
-  const clients = [...new Set(items.map((i) => i.client))];
-  document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
+  const clients = [...new Set(items.map(item => item.client))];
+
   document.getElementById("client-links").innerHTML = clients
-    .map((c) => `<a class="nav-link" href="#">${escapeHtml(c)}</a>`)
+    .map(client =>
+      `<a class="nav-link" href="#">${escapeHtml(client)}</a>`
+    )
     .join("");
-  document.getElementById("rows").innerHTML = items.map((item) => renderRow(item, today)).join("");
+
+  const searchInput = document.getElementById("search");
+
+  function updateView() {
+    const results = searchWork(items, searchInput.value);
+    renderTable(results, today);
+  }
+
+  searchInput.addEventListener("input", updateView);
+
+  updateView();
 }
 
 main();
+
