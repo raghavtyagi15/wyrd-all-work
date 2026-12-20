@@ -1,6 +1,7 @@
 # All Work – Wyrd Media Labs
 
-Frontend Developer Intern Assignment – Part 1
+[View Live Website](https://wyrd-all-work.vercel.app/)
+<br> <br> Frontend Developer Intern Assignment – Part 1
 
 ## Understanding the problem
 
