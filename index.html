@@ -6,12 +6,11 @@
   <title>All Work | Wyrd Media Labs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <aside class="sidebar">
-    
     <div class="brand">
       <div class="logo-container">
         <img src="./assets/images/logo.png" alt="Wyrd Media Labs">
@@ -53,15 +52,76 @@
         
       </div>
     </header>
-    <section class="quick-filters" aria-label="Quick filters">
-      <button class="filter-btn active" data-filter="all"aria-pressed="true">All Work<span class="filter-count" id="all-count">0</span></button>
-      <button class="filter-btn" data-filter="overdue"aria-pressed="false">Overdue<span class="filter-count" id="overdue-count">0</span></button>
-      <button class="filter-btn" data-filter="blocked"aria-pressed="false">Blocked<span class="filter-count" id="blocked-count">0</span></button>
-      <button class="filter-btn" data-filter="today"aria-pressed="false">Due Today<span class="filter-count" id="today-count">0</span></button>
-      <button class="filter-btn" data-filter="upcoming"aria-pressed="false">Upcoming<span class="filter-count" id="upcoming-count">0</span></button>
-      <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed<span class="filter-count" id="completed-count">0</span></button>
-    </section>
+    <div class="work-toolbar">
+      <section class="quick-filters" aria-label="Quick filters">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All Work<span class="filter-count" id="all-count">0</span></button>
+        <button class="filter-btn" data-filter="overdue" aria-pressed="false">Overdue<span class="filter-count" id="overdue-count">0</span></button>
+        <button class="filter-btn" data-filter="blocked" aria-pressed="false">Blocked<span class="filter-count" id="blocked-count">0</span></button>
+        <button class="filter-btn" data-filter="today" aria-pressed="false">Due Today<span class="filter-count" id="today-count">0</span></button>
+        <button class="filter-btn" data-filter="upcoming" aria-pressed="false">Upcoming<span class="filter-count" id="upcoming-count">0</span></button>
+        <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed<span class="filter-count" id="completed-count">0</span></button>
+      </section>
 
+      <div class="toolbar-actions">
+        <button class="toolbar-btn" id="filter-toggle" aria-expanded="false" aria-controls="filter-modal" aria-haspopup="dialog">
+          <svg width="17" height="17" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round"
+              aria-hidden="true"> <path d="M3 6h18M6 12h12M10 18h4"/> 
+          </svg>
+          Filters<span id="filter-count"></span>
+        </button>
+      </div>
+    </div>
+
+    <dialog class="filter-modal" id="filter-modal" aria-labelledby="filter-title">
+
+      <form class="filter-panel" id="filter-panel">
+
+        <div class="filter-header">
+          <h3 id="filter-title">Filters</h3>
+
+          <div class="filter-header-actions">
+            <button type="button" id="clear-filters">
+              Clear all
+            </button>
+
+            <button type="button" id="close-filters"
+                    aria-label="Close filters">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-grid" id="filter-groups"></div>
+
+        <fieldset class="date-filter">
+          <legend>Due Date</legend>
+
+          <div class="date-inputs">
+            <label>
+              From
+              <input type="date" id="date-from">
+            </label>
+
+            <label>
+              To
+              <input type="date" id="date-to">
+            </label>
+          </div>
+
+        </fieldset>
+
+        <div class="filter-footer">
+          <button type="submit" class="apply-btn">
+            Apply Filters
+          </button>
+        </div>
+
+      </form>
+    </dialog>
+
+    <div class="active-filters" id="active-filters"></div>
     <table class="work-table">
       <thead>
         <tr>
