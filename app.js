@@ -37,7 +37,7 @@ function renderRow(item, today) {
     </tr>`;
 }
 
-function renderTable(items, today) {
+function renderTable(items, today, start = 0, end = items.length) {
   const rows = document.getElementById("rows");
   const subtitle = document.getElementById("subtitle");
 
@@ -59,6 +59,7 @@ function renderTable(items, today) {
   }
 
   rows.innerHTML = items
+    .slice(start, end)
     .map(item => renderRow(item, today))
     .join("");
 }
@@ -217,6 +218,53 @@ async function main() {
   const filterCount = document.getElementById("filter-count");
   const dateFrom = document.getElementById("date-from");
   const dateTo = document.getElementById("date-to");
+  const pager = document.getElementById("pagination");
+  const pageSize = document.getElementById("page-size");
+  const range = document.getElementById("result-range");
+  const previous = document.getElementById("prev-page");
+  const next = document.getElementById("next-page");
+
+  let currentPage = 1;
+  let matches = [];
+
+  function showPage(page, scroll = false) {
+    const size = Number(pageSize.value);
+    const total = matches.length;
+    const pages = Math.max(1, Math.ceil(total / size));
+
+    currentPage = Math.min(Math.max(1, page), pages);
+
+    const start = (currentPage - 1) * size;
+    const end = Math.min(start + size, total);
+
+    pager.hidden = total === 0;
+
+    range.textContent = total
+      ? `Showing ${start + 1}–${end} of ${total}`
+      : "";
+
+    previous.disabled = currentPage === 1;
+    next.disabled = currentPage === pages;
+
+    renderTable(matches, today, start, end);
+
+    if (scroll) {
+      document.querySelector(".work-table")
+        .scrollIntoView({ block: "start" });
+    }
+  }
+
+  previous.addEventListener("click", () => {
+    showPage(currentPage - 1, true);
+  });
+
+  next.addEventListener("click", () => {
+    showPage(currentPage + 1, true);
+  });
+
+  pageSize.addEventListener("change", () => {
+    showPage(1, true);
+  });
 
   function updateView() {
     const searchedItems = searchWork(items, searchInput.value);
@@ -261,7 +309,8 @@ async function main() {
       button.setAttribute("aria-pressed", isActive);
     });
 
-    renderTable(views[activeFilter], today);
+    matches = views[activeFilter];
+    showPage(1);
   }
 
   filterButtons.forEach(button => {

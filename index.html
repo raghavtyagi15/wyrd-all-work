@@ -142,6 +142,31 @@
       </thead>
       <tbody id="rows"></tbody>
     </table>
+    <nav class="pagination" id="pagination" aria-label="Table pagination" hidden>
+
+    <div class="page-size-control">
+      <label for="page-size">Rows per page</label>
+
+      <select id="page-size">
+        <option value="25">25</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+
+    <div class="pagination-controls">
+      <span id="result-range" role="status"></span>
+
+      <button type="button" class="page-btn" id="prev-page">
+        &#8592; Previous
+      </button>
+
+      <button type="button" class="page-btn" id="next-page">
+        Next &#8594;
+      </button>
+    </div>
+
+  </nav>
   </main>
 
   <script type="module" src="app.js"></script>

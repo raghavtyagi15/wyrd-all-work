@@ -693,6 +693,59 @@ body:has(.filter-modal[open]) {
   animation: modalOpen 0.2s ease-out;
 }
 
+.pagination:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.page-size-control,
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#page-size,
+.page-btn {
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled),
+#page-size:hover {
+  background: var(--nav-hover);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#result-range {
+  margin-right: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-btn:focus-visible,
+#page-size:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+
 @keyframes modalOpen {
   from {
     opacity: 0;

@@ -430,3 +430,34 @@ button:focus-visible {
 .quick-filters::-webkit-scrollbar {
   display: none;
 }
+
+@media (max-width: 650px) {
+  .pagination:not([hidden]) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-size-control {
+    justify-content: space-between;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  #result-range {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .page-btn {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  #page-size {
+    min-height: 44px;
+  }
+}
