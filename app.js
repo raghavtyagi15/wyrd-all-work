@@ -197,6 +197,11 @@ async function main() {
   const { today, items } = await workResponse.json();
   const { people } = await peopleResponse.json();
 
+  if (items.length === 0) {
+    document.querySelector(".main").classList.add("is-empty");
+    return;
+  }
+
   createFilters(items, people);
   const clients = [...new Set(items.map(item => item.client))];
 
