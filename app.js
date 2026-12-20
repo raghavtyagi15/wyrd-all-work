@@ -75,6 +75,22 @@ function searchWork(items, query) {
   );
 }
 
+function getTimeline(item, today) {
+  if (item.status === "done") {
+    return "completed";
+  }
+
+  if (item.due < today) {
+    return "overdue";
+  }
+
+  if (item.due === today) {
+    return "today";
+  }
+
+  return "upcoming";
+}
+
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
@@ -87,12 +103,60 @@ async function main() {
     )
     .join("");
 
+  
+  
   const searchInput = document.getElementById("search");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeFilter = "all";
 
   function updateView() {
     const results = searchWork(items, searchInput.value);
-    renderTable(results, today);
+
+    const views = {
+      all: results,
+
+      overdue: results.filter(
+        item => getTimeline(item, today) === "overdue"
+      ),
+
+      blocked: results.filter(
+        item => item.status === "blocked"
+      ),
+
+      today: results.filter(
+        item => getTimeline(item, today) === "today"
+      ),
+
+      upcoming: results.filter(
+        item => getTimeline(item, today) === "upcoming"
+      ),
+
+      completed: results.filter(
+        item => item.status === "done"
+      )
+    };
+
+    filterButtons.forEach(button => {
+      const filter = button.dataset.filter;
+      const isActive = filter === activeFilter;
+
+      button.querySelector(".filter-count").textContent =
+        views[filter].length;
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", isActive);
+    });
+
+    renderTable(views[activeFilter], today);
   }
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      updateView();
+    });
+  });
 
   searchInput.addEventListener("input", updateView);
 
@@ -100,4 +164,3 @@ async function main() {
 }
 
 main();
-

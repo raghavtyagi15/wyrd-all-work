@@ -53,6 +53,14 @@
         
       </div>
     </header>
+    <section class="quick-filters" aria-label="Quick filters">
+      <button class="filter-btn active" data-filter="all"aria-pressed="true">All Work<span class="filter-count" id="all-count">0</span></button>
+      <button class="filter-btn" data-filter="overdue"aria-pressed="false">Overdue<span class="filter-count" id="overdue-count">0</span></button>
+      <button class="filter-btn" data-filter="blocked"aria-pressed="false">Blocked<span class="filter-count" id="blocked-count">0</span></button>
+      <button class="filter-btn" data-filter="today"aria-pressed="false">Due Today<span class="filter-count" id="today-count">0</span></button>
+      <button class="filter-btn" data-filter="upcoming"aria-pressed="false">Upcoming<span class="filter-count" id="upcoming-count">0</span></button>
+      <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed<span class="filter-count" id="completed-count">0</span></button>
+    </section>
 
     <table class="work-table">
       <thead>
