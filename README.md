@@ -1,58 +1,121 @@
-# Frontend assignment: "What do I do first?"
+# All Work – Wyrd Media Labs
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+Frontend Developer Intern Assignment – Part 1
 
-![The starting screen](docs/starting-screen.png)
+## Understanding the problem
 
-All names, clients and brands in this repo are made up.
+The existing screen had 50 assignments across 5 clients. While going through the screen, I noticed that most of the information was already available, but it was difficult to understand what needed attention first.
 
-## Your task
+Almost every assignment looked the same, regardless of its deadline, priority or status. Even completed assignments received similar attention as pending ones.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+My idea was to make the existing screen easier to use while keeping all the required information available.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## Three questions at 10 AM
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+1. What requires my immediate attention?
+2. What needs to be completed today?
+3. What should I prepare for next?
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## What I changed and why
 
-**Time:** about 5 hours in total. Take up to 5 days.
+### 1. Quick filters
 
-**AI tools are allowed.** Add a short note on how you used them.
+I added six quick filters at the top of the table.
 
-## Run it
+- All Work
+- Overdue
+- Blocked
+- Due Today
+- Upcoming
+- Completed
 
-No install needed. From this folder:
+Each filter displays the number of assignments under it. This helps users understand their workload without going through the entire table.
 
-```bash
-python3 -m http.server 8000
-# or: npx serve .
-```
+One thing I noticed while working with the data was that an assignment could be both blocked and overdue. For example, WRD-128 was blocked and already past its deadline.
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+I decided to show such assignments under both filters so they wouldn't be missed.
 
-## The data
+### 2. Search and additional filters
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+I added a search option to find assignments using their ID, title, client or brand.
 
-You may add fields if your design needs them; say which and why.
+I initially thought of creating separate views for different employees. However, the same screen could be used by someone managing an entire team or someone looking for their own work.
 
-## How to submit
+I decided to let users choose what they want to see through filters.
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+Users can filter assignments by priority, status, client, brand, owner, type and due date.
 
-## What we look at
+These filters are grouped inside a popup to keep the main screen clean.
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+### 3. Client and brand selection
+
+While testing the filters, I realised that users could select a brand that did not belong to the selected client.
+
+For example, selecting Sunrise Chai and Kestrel Motors together would return no results.
+
+To avoid this, I made the client and brand options dependent on each other.
+
+### 4. Table and navigation
+
+I decided to keep all nine columns since each of them provides useful information about an assignment.
+
+I also made the sidebar and table headings sticky so users don't have to scroll back to the top to check the column names or access navigation.
+
+### 5. Mobile view
+
+Displaying nine columns on a mobile screen would make the table difficult to read.
+
+I changed the table into individual cards for smaller screens. Each card contains the same information as the desktop view without requiring users to expand it.
+
+### 6. Pagination
+
+With 250 assignments, scrolling through the entire list can take time.
+
+I added pagination with options to display 25, 50 or 100 assignments per page. Search and filters still work across all assignments, regardless of the current page.
+
+### 7. Colours and appearance
+
+I used Wyrd's yellow as the accent colour and kept the rest of the interface simple.
+
+The application supports both light and dark modes and remembers the user's preference.
+
+## Testing different states
+
+I tested the application with three different dataset sizes.
+
+| State | Assignments |
+| --- | --- |
+| Normal | 50 |
+| Empty | 0 |
+| Overloaded | 250 |
+
+For the empty state, I used an empty list of assignments. For the overloaded state, I repeated the original dataset five times with unique IDs.
+
+The live website uses the original data provided in the starter repository.
+
+## Technologies used
+
+- HTML
+- CSS
+- JavaScript
+- JSON
+- GitHub Pages
+
+I continued with the existing tech stack as it was sufficient for the changes I wanted to make.
+
+## Use of AI
+
+I used ChatGPT to brainstorm ideas for the redesign, explore how each assignment could be displayed on a mobile phone and understand how to handle the overloaded state. I also used it for preparing test data, debugging and helping me design and code a few components to save time.
+
+<br>
+<h2>Testing Different States</h2>
+<h3>Normal State</h3>
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/0ebdea2f-0d40-4c70-97e3-186c5eafa8d6" />
+<br>
+<h3>Overloaded State</h3>
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/5772a439-a2a7-4bf6-afee-dcf7932fb006" />
+
+<br>
+<h3>Empty State</h3>
+<img width="1917" height="870" alt="image" src="https://github.com/user-attachments/assets/74e35410-3f57-40d1-b06a-218d1e3c3a73" />
+
